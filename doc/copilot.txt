@@ -1,0 +1,60 @@
+*copilot.nvim*  Minimal Copilot CLI terminal sessions for NeoVim
+
+==============================================================================
+CONTENTS                                                    *copilot-contents*
+
+1. Requirements................................................*copilot-reqs*
+2. Setup......................................................*copilot-setup*
+3. Commands................................................*copilot-commands*
+4. Session behavior........................................*copilot-sessions*
+
+==============================================================================
+REQUIREMENTS                                                    *copilot-reqs*
+
+- NeoVim 0.8+
+- `copilot` must be on PATH
+
+==============================================================================
+SETUP                                                            *copilot-setup*
+
+Lua:
+>
+  require("copilot").setup({
+    cli_command = "copilot",
+    split_direction = "horizontal", -- or "vertical"
+    split_size = nil,
+    editor = "nvim",
+  })
+<
+
+Each spawned Copilot session sets `EDITOR=nvim` (or the configured `editor`).
+
+==============================================================================
+COMMANDS                                                      *copilot-commands*
+
+:CopilotSpawn
+    Always create a new Copilot session in a new terminal pane and activate it.
+
+:Copilot [session]
+    Without argument: activate the current session if available, otherwise
+    create and activate a new session.
+    With argument: activate the specified session id or buffer number.
+
+:CopilotMenu
+    Open a picker of active sessions and activate the selected session.
+
+:CopilotClose [session]
+    Close the specified session, or the current Copilot session if omitted.
+
+:CopilotCloseAll
+    Close all Copilot sessions.
+
+==============================================================================
+SESSION BEHAVIOR                                              *copilot-sessions*
+
+- When a session is activated, it becomes the current session.
+- `:Copilot` with no argument returns to the current session.
+- Switching via `:CopilotMenu` or `:Copilot <session>` updates current session.
+- Closing the current session clears current-session tracking.
+
+vim:tw=78:ts=8:noet:ft=help:norl:
